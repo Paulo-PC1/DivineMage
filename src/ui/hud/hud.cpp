@@ -5,6 +5,7 @@
 // Constantes que só este arquivo usa (o namespace sem nome as esconde do resto do projeto)
 namespace {
 
+
     // Enquanto o arquivo não existir, o jogo desenha um coração com formas simples
     constexpr const char *HEART_SPRITE = ASSETS_PATH "sprites/hud/heart1.png";
 

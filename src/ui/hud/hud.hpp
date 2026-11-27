@@ -15,4 +15,5 @@ public:
     void draw(const Player &player) const;  // ícone de coração + barra de vida
 
 private:
-    Texture2D _heartTexture;                
+    Texture2D _heartTexture;   
+};             
