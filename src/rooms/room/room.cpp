@@ -5,11 +5,10 @@
 // Caminhos dos sprites e funções auxiliares que só este arquivo usa (o namespace sem nome as esconde do resto do projeto)
 namespace {
 
-    // PLACEHOLDERS: crie estes PNGs no Aseprite quando quiser trocar os retângulos coloridos por arte.
     // Enquanto o arquivo não existir, o jogo desenha formas simples no lugar (e não dá erro).
     constexpr const char *ENEMY_SPRITE  = ASSETS_PATH "sprites/enemy/Enemy_Walk.png";   // Folha horizontal de frames 32x32
     constexpr const char *BOSS_SPRITE   = ASSETS_PATH "sprites/enemy/Boss_Walk.png";    // Folha horizontal de frames 64x64
-    constexpr const char *DOOR_SPRITE   = ASSETS_PATH "tilesets/door.png";           // 2 frames de 32x32: fechada e aberta
+    constexpr const char *DOOR_SPRITE   = ASSETS_PATH "tilesets/door.png";           // 4 frames de 32x32: fechada 3 variações e aberta
     constexpr const char *POTION_SPRITE = ASSETS_PATH "sprites/potion/health_potion.png";  // 1 frame de 32x32
 
     // Carrega um sprite SE o arquivo existir. Se não existir, devolve uma textura zerada (id = 0), sem erro no console

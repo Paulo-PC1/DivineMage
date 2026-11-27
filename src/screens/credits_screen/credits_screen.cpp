@@ -8,13 +8,14 @@ namespace {
     constexpr float BUTTON_WIDTH = 280.0f;
     constexpr float BUTTON_HEIGHT = 56.0f;
 
-    // Linhas dos créditos. PLACEHOLDER: troque os textos entre colchetes pelos nomes reais
-    // (sem acentos de propósito: a fonte padrão do raylib pode não desenhar todos os acentos)
+    // Linhas dos créditos.
     constexpr const char *LINES[] = {
         "Programacao e Design: Paulo Cezar",
-        "Arte (sprites e tilesets): Natalia Daiane e Paulo Cezar",
+        "Arte (tilesets e jogador): Natalia Daiane, Paulo Cezar",
+        "Inimigos: Tiny RPG Character Asset Pack 02 - by Zerie",
+        "Mini-Boss: Dark Mage -Pixel art - by Pino Games",
         "Disciplina: Programacao Orientada a Objetos",
-        "Professor: [Paulo Giovani]",
+        "Professor: Paulo Giovani",
         "Musicas: 16-Bit Fantasy & Adventure Music Pack - by xDeviruchi ",
         "Feito com C++ e raylib",
     };

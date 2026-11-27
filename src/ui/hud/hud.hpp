@@ -15,5 +15,4 @@ public:
     void draw(const Player &player) const;  // ícone de coração + barra de vida
 
 private:
-    Texture2D _heartTexture;                // PLACEHOLDER: sprites/hud/heart.png (id 0 = usa um coração desenhado com formas)
-};
+    Texture2D _heartTexture;                

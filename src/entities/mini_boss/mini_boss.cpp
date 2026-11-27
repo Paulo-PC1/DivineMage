@@ -4,7 +4,7 @@
 
 // Constantes do chefe (o namespace sem nome as esconde do resto do projeto)
 namespace {
-    constexpr int   FRAMES = 6;             // PLACEHOLDER: número de frames do sprite Boss_Walk.png (ajuste quando criar a arte)
+    constexpr int   FRAMES = 4;            //  número de frames do sprite Boss_Walk.png
 
     // Hitbox relativo ao canto superior esquerdo do sprite do chefe (64x64)
     constexpr float HITBOX_OFFSET_X = 16.0f;

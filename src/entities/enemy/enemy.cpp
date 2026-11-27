@@ -5,7 +5,7 @@
 
 // Constantes do inimigo comum (o namespace sem nome as esconde do resto do projeto)
 namespace {
-    constexpr int   FRAMES = 6;             // PLACEHOLDER: número de frames do sprite Enemy_Walk.png (ajuste quando criar a arte)
+    constexpr int   FRAMES = 8;             // número de frames do sprite Enemy_Walk.png 
     constexpr float FRAME_TIME = 0.15f;     // Segundos que cada frame da animação fica na tela
 
     // Hitbox relativo ao canto superior esquerdo do sprite (32x32), no mesmo formato do jogador
