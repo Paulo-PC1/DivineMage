@@ -22,6 +22,9 @@ FetchContent_Declare(
     URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
 )
 
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(USE_MSVC_RUNTIME_LIBRARY_DLL OFF CACHE BOOL "" FORCE)
+
 FetchContent_MakeAvailable(raylib nlohmann_json)
 
 file(GLOB_RECURSE PROJECT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
@@ -32,5 +35,11 @@ target_include_directories(DivineMage PRIVATE include src)
 target_link_libraries(DivineMage PRIVATE raylib nlohmann_json::nlohmann_json)
 
 target_compile_definitions(DivineMage PRIVATE
-    ASSETS_PATH="${CMAKE_CURRENT_SOURCE_DIR}/assets/"
+    ASSETS_PATH="assets/"
+)
+
+add_custom_command(TARGET DivineMage POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+            "$<TARGET_FILE_DIR:DivineMage>/assets"
 )
