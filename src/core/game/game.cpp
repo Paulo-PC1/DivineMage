@@ -39,7 +39,7 @@ void Game::run() // Método para iniciar loop do jogo
 
 void Game::update(float dt) // Atualiza estado do jogo
 {
-    if (_currentScreen)
+    if (_currentScreen)  // Só atualiza se existe uma tela atual (protege contra ponteiro nulo)
     {
         ScreenType nextScreen = _currentScreen->update(dt); // Atualiza a tela atual do jogo, incluindo a lógica de movimentação, colisões e outros elementos.
         if (nextScreen != ScreenType::NONE) // Se a tela atual do jogo retornar um tipo de tela diferente de NONE
@@ -54,7 +54,7 @@ void Game::draw() // Desenha elementos do jogo na tela
     BeginDrawing(); // Inicia o desenho na tela
     ClearBackground(BLACK); // Limpa a tela com a cor selecionada
 
-    if (_currentScreen)
+    if (_currentScreen)  // Só desenha se existe uma tela atual (protege contra ponteiro nulo)
     {
         _currentScreen->draw(); // Desenha a tela atual do jogo, incluindo o jogador, inimigos, cenário e HUD.
     }
@@ -68,23 +68,23 @@ void Game::changeScreen(ScreenType screenType) // Muda tela atual do jogo
     
     switch(screenType) // Verifica o tipo de tela a ser exibida
     {
-        case ScreenType::MAIN_MENU:
+        case ScreenType::MAIN_MENU:  // Se a tela pedida for o menu principal...
             newScreen = new MenuScreen(); // Cria uma nova instância da tela do menu principal do jogo
-            break;
-        case ScreenType::GAMEPLAY:
+            break;  // Sai do switch (sem o break, a execução cairia no próximo case)
+        case ScreenType::GAMEPLAY:  // Se a tela pedida for a de gameplay...
             newScreen = new GameScreen(); // Cria uma nova instância da tela de gameplay do jogo
-            break;
-        case ScreenType::CREDITS:
+            break;  // Sai do switch
+        case ScreenType::CREDITS:  // Se a tela pedida for a de créditos...
             newScreen = new CreditsScreen(); // Cria uma nova instância da tela de créditos do jogo
-            break;
-        case ScreenType::GAME_OVER:
+            break;  // Sai do switch
+        case ScreenType::GAME_OVER:  // Se a tela pedida for a de game over...
             newScreen = new GameOverScreen(); // Cria uma nova instância da tela de game over do jogo
-            break;
-        case ScreenType::EXIT:
+            break;  // Sai do switch
+        case ScreenType::EXIT:  // Se foi pedido para sair do jogo...
             _shouldClose = true; // Define a variável de controle da janela do jogo como verdadeira, indicando que a janela deve ser fechada
-            break;
-        default:
-            break;
+            break;  // Sai do switch
+        default:  // Qualquer outro valor (como NONE): nenhuma tela nova é criada
+            break;  // Sai do switch, e a tela atual continua a mesma
     }
     
     if(newScreen != nullptr) // Se a nova tela do jogo não for nula

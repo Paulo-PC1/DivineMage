@@ -1,18 +1,18 @@
 //DivineMage - Shooter/src/entities/entity/entity.hpp
-#pragma once
+#pragma once  // Evita que este arquivo seja incluído mais de uma vez na compilação
 
-#include "raylib.h"
-#include <vector>
+#include "raylib.h"  // Inclui a biblioteca Raylib (Rectangle e Vector2)
+#include <vector>  // Inclui std::vector, usado na lista de paredes do update
 
-class Entity {
+class Entity {  // Declara a classe Entity, a base abstrata de tudo que existe no mundo
   
-public:
+public:  // Membros públicos: qualquer código que use a classe pode acessá-los
 
     //Construtor da classe Entity
-    Entity(float x, float y, float hitboxOffSetX, float hitboxOffSetY, float hitboxWidth, float hitboxHeight);
+    Entity(float x, float y, float hitboxOffSetX, float hitboxOffSetY, float hitboxWidth, float hitboxHeight);  // Declara o construtor: posição inicial e os dados do hitbox (deslocamento, largura e altura)
     
     //Destrutor da classe Entity
-    virtual ~Entity() = default;
+    virtual ~Entity() = default;  // Destrutor virtual: apagar uma classe filha por um ponteiro Entity chama o destrutor certo
     
     virtual void update(float dt, const std::vector<Rectangle> &walls) = 0; // Método virtual puro para atualizar a entidade, deve ser implementado nas classes derivadas
     
@@ -26,7 +26,7 @@ public:
     float getY() const; // Retorna a posição Y da entidade
     void setPosition(float x, float y); // Define a posição da entidade
     
-protected:
+protected:  // Membros protegidos: só a própria classe e suas classes filhas podem acessá-los
     
     //Atributos da classe 
     float _x; // Define a posição X da entidade

@@ -6,25 +6,25 @@
 #include "weapons/projectile/projectile.hpp" // Inclui a classe Projectile para gerenciar projéteis disparados pelo jogador
 
 // Classe Player representa o jogador no jogo, incluindo sua posição, velocidade, textura e animações
-class Player : public Actor {
+class Player : public Actor {  // Declara a classe Player, que herda de Actor (o jogador É um ator)
     
-    public:
+    public:  // Membros públicos: qualquer código que use a classe pode acessá-los
         //Construtor, cria o jogador com posição inicial, velocidade e textura inicial
-        explicit Player(float x, float y, float speed);
+        explicit Player(float x, float y, float speed);  // Declara o construtor: posição inicial e velocidade (explicit: impede conversões automáticas)
         
         //Atualiza o movimento e a textura do jogador
-        void update(float dt, const std::vector<Rectangle> &walls) override;
+        void update(float dt, const std::vector<Rectangle> &walls) override;  // Declara o update (override: o compilador confere se a assinatura é igual à do Entity)
         
         //Desenha o jogador na tela
-        void draw() const override;
+        void draw() const override;  // Declara o draw (override, const: só lê o jogador, não altera)
         
         //Descarrega a textura do jogador
-        void unload();
+        void unload();  // Declara o método unload, que descarrega as texturas da memória
         
         // A GameScreen converte o mouse para coordenadas do mundo (precisa da câmera)
-        void shoot(Vector2 aimWorldPosition, std::vector<Projectile> &projectiles);
+        void shoot(Vector2 aimWorldPosition, std::vector<Projectile> &projectiles);  // Declara o método shoot: recebe o ponto de mira e a lista onde o projétil será adicionado
         
-    private:
+    private:  // Membros privados: só a própria classe pode acessá-los (encapsulamento)
     
         Texture2D loadTexture(const char *filePath); // Carrega a textura do jogador
                 

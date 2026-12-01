@@ -19,7 +19,7 @@ TileMap::~TileMap() // Destrutor, chamado quando o objeto é destruído (fim do 
 
 // Carrega o mapa: lê o JSON (tamanho e camadas), monta os retângulos de colisão e carrega a textura do tileset
 // Devolve true se tudo deu certo e false se qualquer etapa falhar (o motivo é registrado no log)
-bool TileMap::load(const std::string &jsonPath, const std::string &tilesetPath)
+bool TileMap::load(const std::string &jsonPath, const std::string &tilesetPath)  // Definição do método load: caminho do JSON e caminho da imagem do tileset
 {
     
     _ground.clear(); // Limpa a camada do chão de um mapa carregado anteriormente
@@ -87,7 +87,7 @@ if((int)_ground.size() != _width * _height) // Se a camada ground tem uma quanti
             continue; // Pula para a próxima célula
         }
         // i % _width = coluna e i / _width = linha da célula, multiplicando pelo tamanho do tile obtém a posição em pixels
-        _wallRects.push_back({ (float)((i % _width) *_tileSize), (float)((i / _width) *_tileSize), (float)_tileSize, (float)_tileSize});
+        _wallRects.push_back({ (float)((i % _width) *_tileSize), (float)((i / _width) *_tileSize), (float)_tileSize, (float)_tileSize});  // Adiciona à lista um retângulo { x, y, largura, altura } para esta parede (x e y em pixels, tamanho = um tile)
     
     }
     
@@ -104,7 +104,7 @@ if((int)_ground.size() != _width * _height) // Se a camada ground tem uma quanti
 }
 
 // Descarrega a textura do tileset da memória (chamado pelo GameScreen e também pelo load antes de carregar uma nova textura)
-void TileMap::unload()
+void TileMap::unload()  // Definição do método unload
 {
     if(_tileset.id != 0) // Só descarrega se houver textura carregada
     {
@@ -114,16 +114,16 @@ void TileMap::unload()
 }
 
 // Getter que devolve os retângulos de colisão das paredes (por referência constante, evitando uma cópia do vector)
-const std::vector<Rectangle> &TileMap::getWallRects() const
+const std::vector<Rectangle> &TileMap::getWallRects() const  // Definição do getter getWallRects
 {
     return _wallRects; // Retorna um retângulo por tile de parede
 }
     
 // Desenha o mapa na tela, tile por tile (chão primeiro e paredes por cima)
-void TileMap::draw() const
+void TileMap::draw() const  // Definição do método draw
 {
     // As duas camadas, na ordem de desenho: chão primeiro, paredes por cima
-    const std::vector<int> *layers[2] = { &_ground, &_walls };
+    const std::vector<int> *layers[2] = { &_ground, &_walls };  // Cria um array com os endereços das duas camadas (& pega o endereço): primeiro o chão, depois as paredes
 
     for(int l = 0; l < 2; ++l) // Percorre as duas camadas na ordem do array
     {
@@ -139,7 +139,7 @@ void TileMap::draw() const
             int index = layer[i] - _firstGid; // Posição do tile no PNG
 
             // Recorte do tile dentro do PNG
-            Rectangle source = {
+            Rectangle source = {  // Cria o retângulo de origem: o recorte do tile dentro da imagem do tileset
                 (float)((index % _columns) * _tileSize), // Posição x no PNG: coluna do tile x tamanho do tile
                 (float)((index / _columns) * _tileSize), // Posição y no PNG: linha do tile x tamanho do tile
                 (float)_tileSize, // Largura do recorte (um tile)
@@ -147,7 +147,7 @@ void TileMap::draw() const
             };
 
             // Posição da célula no mundo
-            Vector2 position = {
+            Vector2 position = {  // Cria o vetor com a posição onde o tile será desenhado no mundo
                 (float)((i % _width) * _tileSize), // Posição x no mundo: coluna da célula x tamanho do tile
                 (float)((i / _width) * _tileSize) // Posição y no mundo: linha da célula x tamanho do tile
             };
@@ -158,12 +158,12 @@ void TileMap::draw() const
 }
 
 // Getter que devolve a largura total da sala em pixels (largura em tiles x tamanho do tile)
-int TileMap::getPixelWidth() const
+int TileMap::getPixelWidth() const  // Definição do getter getPixelWidth
 {
     return _width * _tileSize; // Largura da sala em pixels
 }
 // Getter que devolve a altura total da sala em pixels (altura em tiles x tamanho do tile)
-int TileMap::getPixelHeight() const
+int TileMap::getPixelHeight() const  // Definição do getter getPixelHeight
 {
     return _height * _tileSize; // Altura da sala em pixels
 }

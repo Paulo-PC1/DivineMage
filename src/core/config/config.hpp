@@ -1,10 +1,10 @@
 // src/core/config/config.hpp
-#pragma once
+#pragma once  // Evita que este arquivo seja incluído mais de uma vez na compilação
 
 // Namespace Config: Esse namespace contém constantes de configuração do jogo, como dimensões da tela, 
 //taxa de quadros por segundo (FPS), título da janela, tamanho dos tiles e sprites, zoom da câmera e tempo máximo de atualização do frame. 
 //Essas constantes são usadas em todo o código do jogo para garantir consistência e facilitar ajustes futuros.
-namespace Config {
+namespace Config {  // Abre o namespace Config (todas as constantes ficam acessíveis como Config::NOME)
     
     // Janela do jogo
     constexpr int SCREEN_WIDTH = 1280; // Constantes para representar a tela e evitar numeros mágicos
